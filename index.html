@@ -3,83 +3,245 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Social Post — AI promos for your restaurant</title>
-  <meta name="description" content="Social Post helps small restaurant owners create beautiful AI-generated promo flyers — with their own logo and phone number — and publish them to Instagram, WhatsApp, and Google in minutes." />
+  <title>Phil — posters and a daily plan for independent restaurants</title>
+  <meta name="description" content="Phil is an iPhone app for independent restaurant owners. It makes posters and captions for your dishes, reads your sales, and helps you plan your posts. Join the beta on TestFlight." />
+  <link rel="canonical" href="https://manoj30075.github.io/social-post-site/" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#FBF7F0" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Phil" />
+  <meta property="og:title" content="Phil — posters and a daily plan for independent restaurants" />
+  <meta property="og:description" content="Phil is an iPhone app for independent restaurant owners. It makes posters and captions for your dishes, reads your sales, and helps you plan your posts. Join the beta on TestFlight." />
+  <meta property="og:url" content="https://manoj30075.github.io/social-post-site/" />
+  <meta property="og:image" content="https://manoj30075.github.io/social-post-site/og-phil.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Phil, an iPhone app for restaurant owners" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Phil — posters and a daily plan for independent restaurants" />
+  <meta name="twitter:description" content="Phil is an iPhone app for independent restaurant owners. It makes posters and captions for your dishes, reads your sales, and helps you plan your posts." />
+  <meta name="twitter:image" content="https://manoj30075.github.io/social-post-site/og-phil.png" />
   <style>
     :root {
-      --paper: #FBF7F0; --card: #FFFFFF; --butter: #FFF4E4; --edge: #EAD9C3;
-      --edge-soft: #F3E8D8; --flame: #E8590C; --flame-deep: #BF4308;
-      --ink: #23180F; --ink-soft: #5F5245; --ink-faint: #A69382;
-      --herb: #3E7C4F; --herb-soft: #E7F2E9;
+      --paper: #FBF7F0;
+      --card: #FFFFFF;
+      --ink: #1F1A14;
+      --ink-mid: #6A5F53;
+      --line: #EBE3D6;
+      --marigold: #FFC42E;
+      --marigold-deep: #E8B21F;
+      --accent: #8F5E00;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--paper); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, system-ui, "SF Pro Text", sans-serif;
+      line-height: 1.6;
+    }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 20px 0; border-bottom: 1px solid var(--edge-soft); }
-    .brand { font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: 22px; }
-    .brand span { color: var(--flame); }
-    .hero { padding: 72px 0 56px; text-align: center; }
-    .eyebrow { color: var(--flame); font-weight: 800; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; }
-    h1 { font-family: ui-serif, Georgia, serif; font-size: clamp(34px, 6vw, 56px); line-height: 1.12; margin: 14px 0 18px; }
-    .lede { color: var(--ink-soft); font-size: 19px; max-width: 620px; margin: 0 auto 32px; }
-    .cta { display: inline-block; background: var(--flame); color: #fff; font-weight: 800; padding: 14px 28px; border-radius: 14px; text-decoration: none; }
-    .cta:hover { background: var(--flame-deep); }
-    .note { color: var(--ink-faint); font-size: 13px; margin-top: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 40px 0 64px; }
-    .card { background: var(--card); border: 1px solid var(--edge-soft); border-radius: 20px; padding: 24px; }
-    .card .icon { font-size: 28px; }
-    .card h3 { font-size: 17px; margin: 10px 0 6px; }
-    .card p { color: var(--ink-soft); font-size: 14.5px; }
-    .badge { display: inline-block; background: var(--herb-soft); color: var(--herb); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; margin-left: 6px; }
-    .how { background: var(--butter); border: 1px solid var(--edge); border-radius: 24px; padding: 36px; margin-bottom: 64px; }
-    .how h2 { font-family: ui-serif, Georgia, serif; font-size: 28px; margin-bottom: 18px; }
-    .how ol { padding-left: 22px; color: var(--ink-soft); }
-    .how li { margin-bottom: 10px; }
-    footer { border-top: 1px solid var(--edge-soft); padding: 28px 0 48px; color: var(--ink-faint); font-size: 14px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
-    footer a { color: var(--ink-soft); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    header { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .header-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-serif, "New York", Georgia, serif;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; display: block; }
+    .header-cta {
+      background: var(--marigold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--marigold-deep); }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    h1 {
+      font-family: ui-serif, "New York", Georgia, serif;
+      font-size: clamp(34px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 14px 0 18px;
+    }
+    .lede { color: var(--ink-mid); font-size: 19px; max-width: 640px; margin: 0 auto 32px; }
+    .cta {
+      display: inline-block;
+      background: var(--marigold);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+    }
+    .cta:hover { background: var(--marigold-deep); }
+    .note { color: var(--ink-mid); font-size: 13px; margin-top: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 16px 0 56px;
+    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .card img { width: 96px; height: 96px; display: block; }
+    .card h2 { font-size: 17px; margin: 8px 0 6px; }
+    .card p { color: var(--ink-mid); font-size: 15px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 20px;
+    }
+    .panel h2 {
+      font-family: ui-serif, "New York", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .panel p { color: var(--ink-mid); max-width: 62ch; }
+    .panel ol { margin: 16px 0 0; padding-left: 22px; color: var(--ink-mid); }
+    .panel li { margin-bottom: 10px; }
+    .join {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-bottom: 64px;
+    }
+    .join .cta { margin-top: 8px; }
+    .qr {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      flex: none;
+      background: #fff;
+      border-radius: 16px;
+    }
+    .qr svg { width: 220px; height: 220px; display: block; }
+    .qr img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      margin: -24px 0 0 -24px;
+      border-radius: 12px;
+      box-shadow: 0 0 0 5px #fff;
+    }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-mid); font-size: 14px; }
+    .footer-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .footer-links a { color: var(--ink-mid); }
+    .footer-links a:hover { color: var(--accent); }
+    @media (max-width: 720px) {
+      .hero { padding: 48px 0 32px; }
+      .grid { grid-template-columns: 1fr; padding-bottom: 40px; }
+      .panel { padding: 24px; }
+      .join { margin-bottom: 48px; }
+      .qr { display: none; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap"><div class="brand">Social <span>Post</span> 🎟️</div></div>
+    <div class="wrap header-bar">
+      <div class="brand">
+        <img src="apple-touch-icon.png" alt="" width="40" height="40" />
+        Phil
+      </div>
+      <a class="header-cta" href="https://testflight.apple.com/join/J9fBj1p8" target="_blank" rel="noopener noreferrer">Join the beta</a>
+    </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">For independent restaurants</div>
-      <h1>Tonight's special, everywhere your customers look — in two minutes.</h1>
+      <h1>Posters for your dishes, and a plan for your day.</h1>
       <p class="lede">
-        Social Post turns "Paneer Tikka, weekend special, $9.99" into a beautiful, ready-to-publish
-        promo — stamped with <strong>your own logo and phone number</strong> — and posts it to
-        Instagram, shares it to WhatsApp, and (soon) updates your Google Business Profile.
+        Phil is an iPhone app for independent restaurant owners. Pick a dish or type an idea, and Phil makes a poster with your logo and phone number, plus a caption to go with it. It reads your sales and gives you a short plan for the day, so the marketing gets done between rushes.
       </p>
-      <a class="cta" href="mailto:manoj30075@gmail.com?subject=Social%20Post%20early%20access">Request early access</a>
-      <div class="note">Currently in private pilot with select restaurants.</div>
+      <a class="cta" href="https://testflight.apple.com/join/J9fBj1p8" target="_blank" rel="noopener noreferrer">Join the beta on TestFlight</a>
+      <div class="note">Public beta for iPhone. Needs iOS 26 or later and a Google account.</div>
     </section>
 
-    <section class="grid">
-      <div class="card"><div class="icon">🎨</div><h3>AI flyers with your brand</h3><p>Upload any photo of your flyer or menu once — we find your logo, keep it, and place it on every promo along with your phone number for orders.</p></div>
-      <div class="card"><div class="icon">📸</div><h3>Instagram publishing</h3><p>Three flyer options per promo, an auto-written caption, and one-tap publishing or scheduling to your Instagram Business account — with peak-hour suggestions.</p></div>
-      <div class="card"><div class="icon">💬</div><h3>WhatsApp in two taps</h3><p>Send the same promo to your WhatsApp group, Status, or Channel straight from the app — the caption is copied and ready to paste.</p></div>
-      <div class="card"><div class="icon">📍</div><h3>Google Business Profile<span class="badge">Coming soon</span></h3><p>Publish promos as Google posts so they appear on Maps and Search, and read &amp; reply to customer reviews without leaving the app.</p></div>
-      <div class="card"><div class="icon">📊</div><h3>Owner-friendly insights</h3><p>Views, reach, likes, and saves per post — plus a plain-English weekly summary of which dishes actually bring people in.</p></div>
-      <div class="card"><div class="icon">🔒</div><h3>Your account, your data</h3><p>Sign in with Google. Your brand kit, promos, and connections are stored privately per account, and you can disconnect any channel at any time.</p></div>
+    <section class="grid" aria-label="What Phil does">
+      <article class="card">
+        <img src="icons/poster.png" alt="" width="96" height="96" />
+        <h2>Posters for your dishes</h2>
+        <p>Pick a dish or type an idea. Phil makes the poster with your logo and phone number, and writes the caption. Choose a look: Bright, Warm or Bold.</p>
+      </article>
+      <article class="card">
+        <img src="icons/insights.png" alt="" width="96" height="96" />
+        <h2>Your sales, read for you</h2>
+        <p>Connect your Toast, or send a photo of your closing slip or a bill. Then ask Phil which dishes sell best.</p>
+      </article>
+      <article class="card">
+        <img src="icons/plan.png" alt="" width="96" height="96" />
+        <h2>A plan for today</h2>
+        <p>Phil lays out a short list for the day, like getting today's post out or having the next one ready, and points you to what to do next.</p>
+      </article>
+      <article class="card">
+        <img src="icons/calendar.png" alt="" width="96" height="96" />
+        <h2>Your week on a calendar</h2>
+        <p>See what's scheduled and what already went out, and line up the next few days without juggling notes.</p>
+      </article>
     </section>
 
-    <section class="how">
+    <section class="panel">
       <h2>How it works</h2>
       <ol>
-        <li>Sign in with Google and answer three onboarding questions — restaurant name, a photo with your logo on it, and your phone number.</li>
-        <li>Pick a dish, a promo type, and a price. Social Post generates three branded flyer options and a caption.</li>
-        <li>Publish now, schedule for your peak hour, or share to WhatsApp — done before the rush starts.</li>
+        <li>Join the beta on TestFlight, install Phil and sign in with Google.</li>
+        <li>Add your restaurant's name, logo and phone number in Brand.</li>
+        <li>Pick a dish or type an idea. Phil makes a poster and a caption. Save it to Photos, or schedule it on your calendar.</li>
       </ol>
+    </section>
+
+    <section class="panel join">
+      <div>
+        <h2>Help us test Phil.</h2>
+        <p>We're looking for independent restaurant owners to try Phil and tell us what helps and what doesn't.</p>
+        <ol>
+          <li>Open the link on your iPhone.</li>
+          <li>Get TestFlight if asked, then tap Install.</li>
+          <li>Open Phil and sign in with Google.</li>
+        </ol>
+        <a class="cta" href="https://testflight.apple.com/join/J9fBj1p8" target="_blank" rel="noopener noreferrer">Join the beta on TestFlight</a>
+        <div class="note">On TestFlight the app is listed as "Hi Phil!".</div>
+      </div>
+      <a class="qr" href="https://testflight.apple.com/join/J9fBj1p8" target="_blank" rel="noopener noreferrer" aria-label="Join the beta on TestFlight">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-hidden="true"><path fill="#FFFFFF" d="M0 0h37v37H0z"/><path stroke="#1F1A14" d="M0 0.5h7m3 0h1m3 0h2m1 0h3m4 0h1m1 0h1m1 0h1m1 0h7M0 1.5h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m2 0h2m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m3 0h2m2 0h1m2 0h3m2 0h3m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m3 0h2m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m3 0h1m6 0h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m7 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 7.5h3m2 0h1m9 0h4M3 8.5h2m1 0h2m8 0h3m1 0h4m9 0h2M3 9.5h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h5m1 0h1m2 0h4M0 10.5h1m1 0h3m1 0h3m3 0h1m2 0h2m2 0h3m1 0h1m1 0h1m1 0h4m3 0h1m1 0h1M1 11.5h3m3 0h1m2 0h1m4 0h5m3 0h1m2 0h1m1 0h4m1 0h4M0 12.5h2m2 0h1m1 0h1m1 0h1m3 0h2m1 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h4M1 13.5h1m1 0h2m2 0h4m2 0h1m1 0h1m5 0h2m4 0h1m1 0h1m2 0h1m1 0h2M0 14.5h2m1 0h1m2 0h1m1 0h2m4 0h2m2 0h4m2 0h1m1 0h2m3 0h6M1 15.5h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h1m2 0h4m1 0h1m1 0h1m2 0h3m1 0h3M0 16.5h8m3 0h3m1 0h2m2 0h1m1 0h2m1 0h2m2 0h1m1 0h1m3 0h3M1 17.5h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3M0 18.5h1m5 0h3m1 0h3m6 0h2m3 0h1m1 0h9m1 0h1M3 19.5h2m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1M5 20.5h3m2 0h1m2 0h1m2 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h2M0 21.5h2m1 0h1m1 0h1m2 0h2m5 0h3m3 0h1m2 0h5m2 0h3M1 22.5h3m1 0h6m1 0h2m2 0h3m3 0h2m2 0h2m1 0h2m1 0h2m1 0h2M0 23.5h1m2 0h1m1 0h1m1 0h1m4 0h2m2 0h1m2 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h3M0 24.5h1m2 0h7m1 0h5m6 0h2m1 0h2m3 0h2m1 0h1M0 25.5h5m2 0h2m2 0h2m7 0h3m1 0h4m4 0h1m1 0h2M0 26.5h2m1 0h2m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h4m1 0h1m2 0h1m1 0h2M0 27.5h1m4 0h1m2 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h4m4 0h1m1 0h1M0 28.5h1m4 0h6m2 0h1m1 0h2m1 0h1m4 0h3m2 0h5m1 0h3M8 29.5h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m5 0h1m3 0h3M0 30.5h7m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M0 31.5h1m5 0h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m1 0h2m3 0h2m1 0h2M0 32.5h1m1 0h3m1 0h1m1 0h5m2 0h2m2 0h2m2 0h2m1 0h7m2 0h2M0 33.5h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2M0 34.5h1m1 0h3m1 0h1m2 0h1m4 0h3m1 0h1m5 0h2m2 0h1m3 0h5M0 35.5h1m5 0h1m4 0h1m1 0h2m5 0h1m1 0h1m3 0h1m3 0h2m1 0h4M0 36.5h7m6 0h4m1 0h4m2 0h1m3 0h1m3 0h2m2 0h1"/></svg>
+        <img src="apple-touch-icon.png" alt="" width="48" height="48" />
+      </a>
     </section>
   </main>
 
   <footer>
-    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:0;">
-      <div>© 2026 Social Post · Built for small restaurants</div>
-      <div><a href="privacy.html">Privacy policy</a> · <a href="mailto:manoj30075@gmail.com">Contact</a></div>
+    <div class="wrap footer-bar">
+      <div>© 2026 Phil · Built for independent restaurants</div>
+      <div class="footer-links">
+        <a href="https://testflight.apple.com/join/J9fBj1p8" target="_blank" rel="noopener noreferrer">Join the beta</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">Privacy policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:manoj30075@gmail.com">Contact</a>
+      </div>
     </div>
   </footer>
 </body>
